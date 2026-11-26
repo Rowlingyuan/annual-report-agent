@@ -1,0 +1,60 @@
+年报分析智能助手/
+├── 启动.command            # macOS 双击启动：对话 / 数据看板 / 设置环境
+├── 启动.bat                # Windows 双击启动（同上）
+├── 快速开始.md             # 四步上手说明（给使用者）
+├── README.md               # 完整说明（安装/用法/数据可信度/边界）
+├── requirements.txt        # 核心依赖（约 200 MB）
+├── requirements-rag.txt    # 检索组件（可选，约 1.5 GB）
+├── pytest.ini              # 测试配置
+│
+├── main.py                 # 命令行入口：chat / ask / report / ingest / list / validate
+├── chat.py                 # 终端对话模式（/open /model /save /list /health /exit）
+├── agent.py                # 意图路由 + 编排（查数字 / 分析 / 下载 / 检索）
+├── em_source.py            # 三大表取数：东方财富结构化接口（合并口径）
+├── analysis.py             # 算比率、拆变动、三表勾稽、行业口径
+├── report_docx.py          # Word 排版（章节模板、表格、页脚）
+├── report_html.py          # HTML 数据看板（选公司/指标、看趋势）
+├── serve.py                # 本地看板服务（数据实时，127.0.0.1）
+├── report_data.py          # 分析数据 → JSON（批处理/调试用）
+├── make_report_docx.py     # JSON → Word（批处理/调试用）
+├── config.py               # 配置：模型名、科目别名表、嵌入模型档位
+├── models.py               # 数据结构（ReportKey / MetricValue）
+├── storage.py              # SQLite 读写
+├── settings.py             # 用户设置（记住选了哪档检索模型）
+├── terminal_link.py        # 终端可点击链接 + 打开文件
+├── company_names.py        # 公司名匹配（简称 / 前缀 / 后缀）
+│
+├── parser.py               # PDF → 指标：定位 → 切表 → 抽取 → 入库
+├── report_locator.py       # 判断哪页是合并报表（避开母公司表）
+├── table_reader.py         # 切表三策略：框线 / 文字 / 坐标重建
+├── metric_extractor.py     # 科目别名匹配、跨行数字、括号负数、列对齐
+├── units.py                # 金额单位识别（元/千元/万元/百万元）
+├── text_extractor.py       # PDF → 逐页文本
+├── notes.py                # 附注抽取：审计意见/KAM/存货跌价/账龄/客户/商誉
+│
+├── retriever.py            # 语义检索（向量 top-k）
+├── hybrid.py               # 混合检索：BM25 关键词 + 向量，RRF 融合
+├── indexer.py              # 建向量索引
+├── embedding.py            # 模型加载（本地优先、国内镜像、项目内缓存）
+├── narrative.py            # 「年报原文对变动原因的解释」（可选）
+│
+├── downloader.py           # 巨潮检索与下载
+├── validator.py            # 与东方财富逐项比对（外部核验）
+├── intent.py               # 语义意图解析（语序乱时兜底）
+├── client.py               # 大模型调用封装（重试/降级/错误分类）
+├── segments.py             # 收入构成拆分
+├── llm_verifier.py         # 用模型核对数字与原文
+│
+├── data/
+│   ├── structured.db       # 指标库（50 份报告的指标，带页码）
+│   ├── <公司>/<类型>/       # 自动下载的年报 PDF（可重建）
+│   ├── hf_cache/           # 检索模型缓存（可重建）
+│   └── settings.json       # 用户选择（自动生成）
+├── reports/                # 生成的 Word 报告 + HTML 看板
+├── pdfs/                   # 手工放入的年报 PDF
+├── _fixtures/              # 测试用样本 PDF
+├── chroma_db/              # 向量索引（可重建）
+├── scripts/                # 工具：reindex / em_compare / em_sync_all / export_code_zip …
+├── tests/                  # 372 个测试
+├── docs/superpowers/       # 早期设计与计划文档（开发记录）
+└── legacy/                 # 历史脚本（不再维护）

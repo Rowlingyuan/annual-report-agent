@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.idea/
+chroma_db/
+.superpowers/
+.pytest_cache/
+*.db
+.env
+
+# 年报 PDF 体积大（现有约 60MB）且可重新下载，不入库
+*.PDF
+*.pdf
+# 例外：黄金测试集样本必须入库，否则新克隆的仓库跑不了回归
+!_fixtures/*.PDF
+!_fixtures/*.pdf
+
+# 下载落盘目录
+data/
+data/settings.json
+data/hf_cache/
+
+# 生成物不入库，但看板作为演示样本保留
+reports/*
+!reports/年报数据看板.html
+*.zip
